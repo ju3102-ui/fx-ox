@@ -1,0 +1,29 @@
+/* 용도 큰 글자 해설·동기화 표시. 입력 기존 시험지 스타일, 출력 lesson.css. 실행 python3 scripts/build_details_20261214.py */
+.deepLesson{font-size:var(--reading);line-height:1.64;overflow-wrap:anywhere}
+.deepLesson .noticeNeg{background:#fff1ef;color:#a42e22;border-radius:11px;font-weight:650;padding:10px 12px;margin-top:14px}
+.deepLesson .coreLesson{color:#293e94;font-weight:700}
+.deepLesson .stepPlan{padding-left:1.55em;margin:12px 0 18px}
+.stepPlan li::marker{color:#354ab9;font-weight:bold}
+.deepLesson details{border:1px solid #dbe1ee;padding:11px 13px;border-radius:13px;margin:12px 0}
+.deepLesson details summary{font-weight:700;color:#243759}
+.whyLine{border-top:1px solid #dee5f0;margin-top:14px;padding-top:13px}
+.whyHead{display:flex;align-items:baseline;gap:.3em;font-weight:650;line-height:1.55}
+.whyLine p,.lessonMemory p{margin:4px 0}.whyHead span{min-width:0}
+.whyTag{font-size:15px;color:#546181;font-weight:700;margin-top:5px}
+.isKey .whyTag,.isKey .whyHead{color:#08705e}.myMistake .whyTag,.myMistake .whyHead{color:#a62b35}
+.lessonMemory{padding:14px 15px;border-radius:13px;background:#edf3ff;margin:14px 0}
+.lessonMemory b,.studyTerms dt{color:#314197;font-weight:750}
+.studyTerms{margin:0}.studyTerms dt{margin-top:14px}.studyTerms dd{margin:3px 0 6px}
+.syncStatus{color:#146b55;padding:5px 9px;font-size:13px;background:#e7f6f1;border-radius:9px;min-height:34px;white-space:nowrap}
+.syncStatus.problem{color:#96450e;background:#fff0dc}
+@media(max-width:620px){header:has(.syncStatus) .shell{gap:5px;flex-wrap:wrap;min-height:60px;height:auto;padding-top:7px;padding-bottom:7px}header:has(.syncStatus) .link .ic{display:none}header:has(.syncStatus) .brand{font-size:16px;gap:5px}.syncStatus{font-size:12px;padding:5px}header:has(.syncStatus) .link{font-size:13px}.deepLesson details{padding:10px}.deepLesson .stepPlan{padding-left:1.38em}}
+@media(max-width:365px){header:has(.syncStatus) .brand svg{display:none}header:has(.syncStatus) .brand{font-size:15px}header:has(.syncStatus) .link{font-size:12px}}
+
+.deepLesson .keyStrip{border-left:4px solid #167565;background:#edf9f5;color:#12463d;border-radius:9px;margin:12px 0;padding:12px 14px;line-height:1.55;overflow-wrap:anywhere}
+.deepLesson .keyStrip strong{display:block;font-size:.84em;color:#21584f}
+.deepLesson .keyStrip p{margin:6px 0 0}.deepLesson .keyStrip b{display:inline-block;color:#075d4c;margin-right:.25em}
+.deepLesson ul.stepPlan{list-style:disc;line-height:1.72;padding-left:1.16em}
+.deepLesson ul.groupPlan{list-style:none;padding-left:0}
+.deepLesson .groupRow{border-top:1px solid #e1e6ef;padding:10px 0;margin:0}
+.deepLesson .groupRow b{display:inline-block;font-size:.91em;padding:0 .38em;border-radius:5px}
+.includeMark{color:#055f51;background:#dcf5ed}.excludeMark{color:#4b5269;background:#f0f2f6}
