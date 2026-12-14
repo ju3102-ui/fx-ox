@@ -1,0 +1,75 @@
+/* 용도 회계관리 연습장 글자와 원문 보기. 입력 기존 style.css와 읽기 화면, 출력 reader.css. 실행 python3 scripts/build_readable_review_20261214.py */
+:root{--reading:20px;-webkit-text-size-adjust:100%}
+#quiz,.readPreview,#switch,main,main>div,#side,.choices,.modalBody,details{min-width:0}
+.readTools,.zoomBar,.typeSizer,.paneCaption{display:flex;align-items:center;justify-content:space-between}
+.readTools{margin:13px 0 17px;padding:6px 8px;background:#f3f5fc;border-radius:13px;gap:5px;flex-wrap:wrap}
+.typeSizer{color:#3f4b69;gap:3px;font-weight:650;font-size:14px}
+.typeSizer>span{margin:0 7px 0 3px}
+.typeSizer button,.seePaper{background:#fff;min-height:39px;border:1px solid #dce2f2;border-radius:10px;color:#3344b4}
+.typeSizer button{width:40px;font-size:23px;line-height:1;padding:0}
+.typeSizer output{font-size:17px;color:#1c2b4a;min-width:29px;text-align:center;font-variant-numeric:tabular-nums}
+.seePaper{font-size:15px;gap:5px;font-weight:650;padding:5px 10px}
+.seePaper .ic{width:17px;height:17px}
+#quiz .stem,#modal .stem{font-size:calc(var(--reading) + 2px);line-height:1.55;margin:0 0 18px;letter-spacing:-.026em;white-space:pre-line;word-break:normal;overflow-wrap:anywhere;color:#111b35}
+.negative{color:#a3262c;text-decoration:underline;text-decoration-color:#ebada6;text-decoration-thickness:2px;text-underline-offset:.15em}
+.readPassage,.readData,.facts,blockquote,.answer .formula{border:1px solid #e1e6f3;background:#f6f8fe;color:#152241;padding:14px 16px;border-radius:13px;margin:0 0 18px;font-size:var(--reading);line-height:1.62;overflow-wrap:anywhere;word-break:normal}
+.readPassage p{margin:0}.readPassage p+p{margin-top:.5em}
+.amount{display:inline-block;max-width:100%;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+.readData,.choiceData,.optionText,.optionProse,.groupName{display:block;min-width:0;max-width:100%}
+.groupName{font-weight:700;color:#374874;margin:5px 0}
+.dataLine{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:baseline;gap:0 .35em}
+.dataLine+.dataLine{border-top:1px solid #dfe4f144;padding-top:4px;margin-top:4px}
+.readData .dataLine+.dataLine{border-color:#e1e5f1}
+.dataLine .value{font-weight:600;text-align:right;margin-left:auto;min-width:0;max-width:100%}
+.dataLine .field{font-size:.94em;font-weight:500;color:#44506a;min-width:0;max-width:100%}
+.dataLine.entry{justify-content:flex-start;flex-wrap:nowrap;line-height:1.55}
+.entry .field{white-space:nowrap;font-size:.8em;font-weight:700;color:#354594;background:#eaf0ff;padding:2px 6px;border-radius:5px;flex:none}
+.entry .value{font-weight:500;text-align:left;margin:0}
+.optionProse+.choiceData{margin-top:6px}
+.choices,.readList{display:grid;grid-template-columns:minmax(0,1fr);gap:11px}
+#quiz .choice,.readOption{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;justify-content:start;text-align:left;gap:4px 11px;line-height:1.55;min-height:59px;min-width:0;width:100%;font-size:var(--reading);font-weight:500;letter-spacing:-.02em;white-space:normal;word-break:normal;overflow-wrap:anywhere;padding:14px 15px}
+#quiz .choice:not([aria-pressed=true]):not(.bad):not(.good){color:#172341}
+#quiz .choice:disabled{opacity:1;-webkit-text-fill-color:currentColor}
+#quiz .choice .n,.readOption .n{width:1.6em;height:1.6em;margin-top:.08em;font-size:.86em;line-height:1;display:grid;place-items:center}
+#quiz .choice[aria-pressed=true]{color:#213aab}
+.optionStatus{font-size:15px;grid-column:2;font-weight:800}
+.readOption{border:1px solid #e0e5f3;border-radius:12px}
+.rightOption{border-color:#76c5ad;color:#066c50;background:#ecfbf5}
+.readPreview{margin:15px 0}.pdfPage{display:inline-block;padding:10px 0;color:#3141b6;font-size:16px}
+.answer p:not(.muted),.answer li,.answer .reason,.answer h3,.answer .formula,.answer details summary,.answer .verdict{font-size:var(--reading);line-height:1.68;overflow-wrap:anywhere;word-break:normal}
+.answer p.muted{font-size:15px}.answer .formula{font-weight:600}
+.examGraphic{margin:0 0 16px;border-radius:13px;border:1px solid #ccd5eb;overflow:hidden;background:#fff}
+.paneCaption{padding:8px 12px;gap:4px;flex-wrap:wrap;color:#323f63;background:#f0f4fc;font-size:14px}
+.paneCaption span{font-size:14px;color:#3747a2}
+.panArea{max-width:100%;min-width:0;overflow:auto;overscroll-behavior-x:contain}
+.panContent{position:relative;overflow:hidden;overflow:clip;margin:0 auto;flex:none}
+.panContent img{display:block;position:absolute;max-width:none;height:auto}
+.zoomBar{gap:6px;flex-wrap:wrap;padding:10px 14px;background:#f4f6fc}
+.zoomBar output{min-width:60px}.zoomBar a{font-size:15px;color:#28389f;font-weight:650}
+#rawPaper{padding:8px;overflow:auto;max-height:65dvh;overscroll-behavior:contain}
+#rawPaper img{display:block;max-width:none;height:auto;margin:auto}
+@media(max-width:680px){
+  #quiz{padding:15px 14px}
+  .readTools{margin:9px 0 14px;padding:5px 6px}
+  .readPassage,.readData,.facts,blockquote,.answer .formula{padding:12px}
+  #quiz .choice,.readOption{padding:12px 11px;gap:4px 9px}
+  #switch .files{margin-top:5px}
+  #switch .files a{min-height:36px}
+  .facts div{display:flex;flex-wrap:wrap;gap:3px 9px;justify-content:space-between}
+  #quiz .actions{flex-wrap:wrap}
+}
+@media(max-width:380px){
+  #quiz{padding:13px 10px}
+  .typeSizer>span{margin:0 2px}.typeSizer button{width:37px}
+  .seePaper{padding:4px 8px;font-size:14px}
+  .seePaper .ic{display:none}
+  #quiz .choice,.readOption{padding:11px 9px;gap:3px 7px}
+  .readPassage,.readData{padding:10px}
+}
+
+.panArea{overflow-y:hidden}
+.examGraphic.fit .panContent{max-width:100%}
+.paneCaption{padding:5px 9px}
+.paneCaption button{min-height:36px;color:#2c3d98;background:white;border:1px solid #d0d7ee;border-radius:8px;font-size:14px;padding:4px 10px}
+.paneCaption b{font-weight:600}
+@media(max-width:365px){.paneCaption span{font-size:13px}.paneCaption button{padding:4px 7px}}
