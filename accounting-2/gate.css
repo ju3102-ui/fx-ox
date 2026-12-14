@@ -1,0 +1,24 @@
+body.locked{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f5f7fc;color:#152046}
+#gate,#gate *{box-sizing:border-box;letter-spacing:-.025em}
+#gate{display:flex;min-height:100vh;min-height:100svh;align-items:center;justify-content:center;flex-direction:column;padding:28px 16px}
+#gate section{width:min(100%,420px);background:#fff;padding:36px 31px 30px;border:1px solid #e2e6f1;border-radius:24px;box-shadow:0 10px 34px #292e7010}
+#gate .crest{text-align:center}
+#gate h1{text-align:center;margin:14px 0 7px;font-size:26px;line-height:1.35;font-weight:800;letter-spacing:-.05em}
+#gate p{font-size:16px;margin:0;text-align:center;color:#5c6781;line-height:1.65;word-break:keep-all}
+#gate form{margin:28px 0 0}#gate label{display:block;font-size:15px;font-weight:650}
+#gate input,#gate button{font:inherit}
+#gate .codeBox{border:1.5px solid #cfd6e9;border-radius:13px;display:flex;align-items:center;gap:5px;margin-top:9px;min-height:54px;padding:1px 7px 1px 13px}
+#gate .codeBox:focus-within{border-color:#4654d9;box-shadow:0 0 0 3px #4654d91a}
+#gate #code{width:100%;min-width:0;outline:none;border:0;padding:7px 0;font-size:16px;background:white;color:#17224a}
+#gate button{cursor:pointer;background:transparent;border:none;color:#4250c8;font-weight:600;padding:9px}
+#gate #show{flex:none;font-size:14px;min-height:44px}
+#gate #keep{display:flex;align-items:center;gap:9px;min-height:52px;cursor:pointer;font-weight:500;color:#465374}
+#gate input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:#4654d9}
+#gate #go{background:#4654d9;width:100%;color:white;font-weight:700;font-size:17px;min-height:54px;border-radius:13px;margin-top:9px}
+#gate #go:disabled{opacity:.63}#gate #note:not(:empty){display:block;margin-top:13px;font-size:15px;color:#b32639;line-height:1.5;word-break:keep-all}
+#gate small{display:flex;align-items:center;gap:5px;color:#64708b;font-size:14px;margin-top:19px}
+#paperLoad{color:#253265;text-align:center;padding:22px 25px;max-width:90vw;max-width:min(90vw,380px)}
+#paperLoad button{margin-top:15px}#paperLoad[open]{display:block}
+#studyLock{font-weight:600;color:#4b5571;padding:6px 9px;text-decoration:underline;text-underline-offset:4px;min-height:42px;font-size:14px}
+@media(max-width:430px){#gate section{padding:30px 20px 23px}#gate p{font-size:15px}#gate #keep{font-size:14px}}
+@media(max-width:345px){#gate section{padding:24px 15px}#gate #keep{font-size:13px}}
