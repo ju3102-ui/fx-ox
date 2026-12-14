@@ -1,37 +1,37 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f5f7fc">
-<meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' 'unsafe-inline' blob:; img-src 'self' blob: data:; connect-src 'self' blob:; object-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f7fc">
+<meta name="robots" content="noindex,nofollow">
 <title>회계관리 2급 · 기출 연습장</title>
-<link rel="stylesheet" href="./gate.css">
-<script defer src="./gate.js"></script>
+<link rel="stylesheet" href="style.css">
+<script defer src="questions.js"></script><script defer src="sets.js"></script>
+<script defer src="solutions.js"></script><script defer src="app.js"></script>
 </head>
-<body class="locked">
-<main id="gate">
-<section>
-<div class="crest">
-<svg width="60" height="62" viewBox="0 0 38 40" aria-hidden="true"><rect x="4" y="3" width="30" height="34" rx="7" fill="#3d49bd"/><rect x="5" y="2" width="29" height="32" rx="6" fill="#5765e7"/><path d="M24 2h6v13l-3-2-3 2" fill="#ffcb5c"/><path d="M2 10h6m-6 8h6m-6 8h6" stroke="#a1aaff" stroke-linecap="round" stroke-width="3"/><path d="M13 20l4 4 8-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
-</div>
-<h1>회계관리 2급</h1>
-<p>접속 코드를 입력해 기출 연습장을 여세요.</p>
-<form id="enter">
-<label for="code">내 접속 코드</label>
-<div class="codeBox">
-<input type="password" id="code" placeholder="코드 붙여넣기" autocomplete="off" maxlength="64" autocorrect="off" autocapitalize="characters" inputmode="text" spellcheck="false" required>
-<button type="button" id="show" aria-pressed="false">보기</button>
-</div>
-<label id="keep"><input type="checkbox" id="remember"> 이 기기에서 잠금 해제 상태 유지</label>
-<button id="go" type="submit">연습장 열기</button>
-<output role="status" aria-live="polite" id="note"></output>
-</form>
-<noscript>Safari 또는 Chrome에서 자바스크립트를 켜 주세요.</noscript>
-</section>
-<small><svg width="15" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="8.5" width="13" height="10" rx="2"/><path d="M6.5 8.5V6a3.5 3.5 0 1 1 7 0v2.5M10 12v3"/></svg>코드는 이 기기에서만 확인합니다.</small>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="library" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+<symbol id="retry" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4Z"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M13 3H5v18h14V9l-6-6v6h6M9 13h6m-6 4h4"/></symbol>
+</defs></svg>
+<header><div class="shell row">
+<div class="brand"><svg width="36" height="38" viewBox="0 0 38 40" aria-hidden="true"><rect x="4" y="3" width="30" height="34" rx="7" fill="#3d49bd"/><rect x="5" y="2" width="29" height="32" rx="6" fill="#5765e7"/><path d="M24 2h6v13l-3-2-3 2" fill="#ffcb5c"/><path d="M2 10h6m-6 8h6m-6 8h6" stroke="#a1aaff" stroke-linecap="round" stroke-width="3"/><path d="M13 20l4 4 8-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/></svg>회계관리 2급</div>
+<button class="link" data-do="library"><svg class="ic"><use href="#library"/></svg>해설 모아보기</button>
+</div></header>
+<main class="shell">
+<section id="switch"></section>
+<div id="mobile"></div>
+<div class="layout"><article class="card" id="quiz" aria-label="문제 풀이"></article><aside class="card" id="side"></aside></div>
+<footer><span id="saved">이 브라우저에 풀이 기록이 자동 저장됩니다.</span> <a href="https://www.samilexam.com/support?tab=pastexam" target="_blank" rel="noopener">삼일회계법인 기출 자료실</a></footer>
 </main>
-</body>
-</html>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+</body></html>
