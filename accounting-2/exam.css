@@ -1,0 +1,96 @@
+/* 용도 회계관리 한 회 시험지와 답안지. 입력 reader.css 위에 추가. 출력 exam.css. 실행 python3 scripts/build_exam_20261214.py */
+.examView #quiz{padding:0;border:0;background:transparent;box-shadow:none}
+.examView #switch{padding-bottom:15px}
+.paperTop{padding:0 3px 15px}
+.paperHeading,.examLine,.examLine>div,.scoreBlock,.scoreBlock>div,.dockInner{display:flex;align-items:center;gap:9px}
+.paperHeading,.examLine,.scoreBlock,.dockInner{justify-content:space-between}
+.paperHeading h2{font-size:21px;letter-spacing:-.035em;line-height:1.4}
+#paperHint{color:#505d77;font-size:15px;margin-top:4px;line-height:1.5}
+.examQuestion,#examEnd{padding:23px 26px 26px;scroll-margin-top:10px}
+.examQuestion[hidden]{display:none}
+.examQuestion+.examQuestion,#examEnd{margin-top:18px}
+.examLine{margin-bottom:16px}
+.examLine .seePaper{color:#4c5a7e;font-size:14px;background:#fff}
+.examLine .bookmark{border-radius:10px}
+.numTag{font-size:17px;font-weight:750;color:#3543bd;background:#eef0ff;padding:4px 12px;border-radius:9px}
+.paperPick{color:#3543bd;font-size:14px;font-weight:650}
+.paperPick.no{color:var(--red)}.paperPick.yes{color:var(--green)}
+.examView #side{max-height:calc(100dvh - 24px);overflow:auto;padding:18px}
+.panelCaption{font-size:14px;color:#4e607c;font-weight:600;padding-bottom:6px}
+.paperCount{font-size:20px;color:#3441ac}
+.paperCount small{font-size:14px;color:#54607d}
+.examPanel .progress{margin:8px 0 15px}
+.panelButtons{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.panelButtons button{min-width:0;min-height:45px;padding:9px 7px}
+.scoreBlock{padding-bottom:12px;flex-wrap:wrap;line-height:1.3}
+.scoreBlock>b{font-size:30px;letter-spacing:-.05em;color:#222f64}
+.scoreBlock>b small{font-size:18px;margin-left:2px}
+.scoreBlock>div{font-size:15px;font-weight:650}
+.answerGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:16px 0 12px}
+.answerGrid .cell{border-radius:9px;flex-direction:column;line-height:1.1;gap:2px;font-variant-numeric:tabular-nums;min-height:48px;padding:4px 1px}
+.answerGrid .cell b{font-size:14px;font-weight:600}
+.answerGrid .cell span{font-size:16px;font-weight:600}
+.answerGrid .cell.filled{background:#e7ecff;color:#283fa9;border-color:#c4cff8}
+.answerGrid .cell.empty{background:white;border:1px solid #dee4f1;color:#4b5571}
+.answerGrid .cell.empty span{color:#9ca8be}
+.answerGrid .cell.flagged:after{background:#f2a516}
+.answerGrid .cell:hover{border-color:var(--blue)}
+.boardFoot{color:#586683;font-size:13px}
+.examPanel .quiet{margin-top:7px}
+.examConfirm p,#examEnd p{font-size:16px;margin:10px 0 18px;line-height:1.65;color:#4b5876}
+#examEnd h2{font-size:20px;margin:0 0 12px}
+#modal .examPanel .answerGrid{grid-template-columns:repeat(8,minmax(0,1fr))}
+#modal .examPanel .scoreBlock>b{font-size:34px}
+#modal .examPanel .scoreBlock>div{font-size:17px;gap:14px}
+#modal .examPanel .panelButtons{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}
+@media(max-width:850px){
+ .examView main{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+ .examView #mobile{display:block;position:fixed;z-index:5;bottom:0;left:0;right:0;margin:0;background:white;box-shadow:0 -5px 17px rgba(32,46,92,.075);padding-bottom:env(safe-area-inset-bottom,0px)}
+ .dockProgress{height:4px;background:#e4e9f6}
+ .dockProgress div{height:100%;background:#4759d8}
+ .dockInner{max-width:620px;padding:10px 15px 11px;margin:auto;gap:8px}
+ .dockInner .primary,.dockInner .dockMap{font-size:16px;padding:9px 6px;min-height:48px;border-radius:12px;min-width:0}
+ .dockInner .primary{flex:1}
+ .dockMap{color:#2c3984;background:#f2f4ff;gap:7px;flex:1.06;font-variant-numeric:tabular-nums}
+ .examQuestion,#examEnd{padding:17px 17px 19px}
+ .examView #switch{padding-bottom:9px}
+ .paperTop{padding:0 2px 11px}
+ .examView .paperHeading h2{font-size:19px;margin:0}
+ #paperHint{font-size:14px}
+ .examView .typeSizer button{min-height:37px}
+ .examLine{margin-bottom:13px}
+ .examLine>div{gap:7px}
+ .examView #quiz .choice{scroll-margin-bottom:94px}
+ .examQuestion+.examQuestion,#examEnd{margin-top:14px}
+}
+@media(max-width:620px){
+ .examQuestion,#examEnd{padding:14px 14px 18px}
+ .examView #switch .files{margin-top:7px}
+ .examView #switch .files .pickers,.examView #switch .files .inline:not(.pickers){width:auto}
+ .examView #switch .files .inline:not(.pickers){justify-content:flex-start;gap:12px}
+ .examView #switch .files a{font-size:14px}
+ .examView #switch .files .pickers{flex:1;gap:6px}
+ .examView #switch .files .pickers select{min-width:0;flex:1;padding:8px 5px}
+ .examView #switch .files .inline:not(.pickers):has(a+a){width:100%;justify-content:center}
+ #modal .examPanel .answerGrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .paperHeading h2{font-size:18px}
+ .answerGrid{gap:6px}
+ .answerGrid .cell{min-height:45px}
+ .numTag{padding:4px 10px}
+}
+@media(max-width:380px){
+ .examQuestion,#examEnd{padding:12px 10px 15px}
+ .examView #switch .files .pickers select{font-size:15px}
+ .examView #switch .files .pickers select:last-child{flex:1.25}
+ .examView #switch .files a{font-size:13px}
+ .examLine .seePaper{font-size:13px;padding:5px 7px}
+ .examView .paperHeading h2{font-size:17px}
+ .paperHeading{gap:5px}
+ .paperHeading .typeSizer>span{display:none}
+ .paperPick{font-size:13px}
+ .dockInner{padding:8px 9px 10px;gap:6px}
+ .dockInner .primary,.dockInner .dockMap{font-size:14px;gap:4px}
+ .dockMap .ic{display:none}
+ .scoreBlock>div{font-size:14px}
+ #modal .examPanel .scoreBlock>div{font-size:15px;gap:9px}
+}
