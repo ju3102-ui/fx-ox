@@ -2,30 +2,130 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const icon=name=>'<svg class="ic" aria-hidden="true"><use href="#'+name+'"/></svg>';
+Object.assign(papers,historicalPapers);Object.assign(solutions,historicalTips);
 const banks={photo:questions,...papers}, months=Object.keys(papers).sort();
 const key='personal-sam-v1', modal=$('modal');
 let db={current:'photo',last:'09',sessions:{}};
 try{const last=JSON.parse(localStorage.getItem(key));if(last&&banks[last.current]&&last.sessions)db=last}catch{}
 const remember=()=>{try{localStorage.setItem(key,JSON.stringify(db))}catch{$('saved').textContent='저장 공간을 사용할 수 없어 이번 화면에서만 기록됩니다.'}};
+// 용도 연도별 회차 선택과 개인 브라우저에만 남는 통합 오답노트
+// 입력 기존 db.sessions 및 기출 세트. 출력 공개 학습장 화면과 personal-sam-v1 기록
+// 실행 python3 scripts/build_history_review_20261214.py 에서 app.js에 결합
+const dates=[1,3,5,6,7,9,11,12];
+const when=k=>k==='photo'?[2025,3]:k.startsWith('y')?[+k.slice(1,5),+k.slice(6)]:[2026,+k];
+const stamp=k=>k==='photo'?'선별 복습':when(k)[0]+'년 '+when(k)[1]+'월';
+const round=k=>dates.indexOf(when(k)[1])+1;
+const titleFor=k=>k==='photo'?'선별 복습':when(k)[0]+'년 '+round(k)+'회 ('+when(k)[1]+'월)';
+const ref=(k,i)=>k+'@'+i;
+const part=id=>{const [k,n]=id.split('@');return [k,Number(n)]};
+const fetchItem=id=>{const [k,n]=part(id);return banks[k][n]};
+const sources=['photo',...months];
+const graded=(k,n,value,whenGraded=Date.now())=>{
+ const id=ref(k,n),old=db.errors[id],bad=banks[k][n].correct!==value;
+ if(bad)db.errors[id]={last:value,times:(old?.times||0)+1,solved:false,time:whenGraded};
+ else if(old){old.solved=true;old.time=whenGraded}
+};
+if(!db.errors){
+ db.errors={};
+ for(const [k,run] of Object.entries(db.sessions)){
+  if(!banks[k])continue;
+  for(const [i,v] of Object.entries(run.answers||{}))if(banks[k][i]&&v)graded(k,+i,+v,0)
+ }
+}
+if(db.drill&&(!db.drill.queue?.length||db.drill.queue.some(id=>!fetchItem(id))))db.drill=null;
+let reviewFilter='all',solvedFilter=false,visibleIds=[];
+const inDrill=()=>!!db.drill;
+const recordIds=()=>Object.keys(db.errors).sort((a,b)=>db.errors[b].time-db.errors[a].time);
+function notebook(reset=false){
+ if(reset){reviewFilter='all';solvedFilter=false}
+ const ids=recordIds();
+ const group=ids.filter(id=>reviewFilter==='all'||part(id)[0]===reviewFilter);
+ const toDo=group.filter(id=>!db.errors[id].solved).length;
+ visibleIds=group.filter(id=>db.errors[id].solved===solvedFilter);
+ const filter='<select id="notebookFilter" aria-label="오답 회차 선택">'+['all',...sources.filter(k=>ids.some(id=>part(id)[0]===k))].map(k=>'<option value="'+k+'" '+(reviewFilter===k?'selected':'')+'>'+(k==='all'?'전체 회차':titleFor(k))+'</option>').join('')+'</select>';
+ const tabs='<div class="tabs bookTabs"><button data-do="todo" aria-pressed="'+!solvedFilter+'">다시 풀 문제 '+toDo+'</button><button data-do="mastered" aria-pressed="'+solvedFilter+'">다시 맞힌 문제 '+(group.length-toDo)+'</button></div>';
+ const intro='<p class="muted">틀린 문제는 여기에 자동으로 모입니다. 다시 맞히면 오른쪽 목록으로 옮겨집니다.</p>';
+ let body='<div class="notebook">'+filter+tabs;
+ if(visibleIds.length){
+ body+='<button class="primary full" data-do="drillAll">선택한 목록 '+visibleIds.length+'문항 풀기</button><p class="muted">오답노트에서 다시 풀어도 회차별 점수는 유지됩니다.</p>';
+ body+=visibleIds.map((id,p)=>{
+  const [k,i]=part(id),r=db.errors[id],x=banks[k][i];
+  return '<div class="noteItem"><div><b>'+titleFor(k)+' · '+x.no+'번</b><p class="muted">'+(k==='photo'?x.topic+' · ':'')+'틀린 횟수 '+r.times+'회</p></div><div class="noteBtns"><button class="quiet" data-do="inspect" data-i="'+p+'">해설</button><button class="secondary" data-do="drillOne" data-i="'+p+'">다시 풀기</button></div></div>';
+ }).join('');
+ }else body+='<p class="blankNote">'+(solvedFilter?'아직 다시 맞힌 문제가 없습니다.':group.length?'다시 풀 문제를 모두 맞혔습니다.':'아직 틀린 문제가 없습니다.')+'</p>';
+ body+=intro+(inDrill()?'<button class="secondary full" data-do="finishDrill">원래 문제로 돌아가기</button>':'')+'</div>';
+ show('오답노트',body)
+}
+function inspectNote(n){
+ const id=visibleIds[n],[k,i]=part(id),x=banks[k][i],record=db.errors[id];
+ const prev=m,oldPhoto=photo;
+ let body='';
+ try{
+ m=k;photo=k==='photo';
+ body=(photo?'<h3>'+esc(x.stem)+'</h3>'+info(x)+'<ol>'+x.choices.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>':'<a href="exams/'+k+'/paper.pdf#page='+x.page+'" target="_blank" rel="noopener"><img style="width:100%" src="'+imgSrc(x)+'" alt="'+x.no+'번 문제"></a>')+
+ '<p class="muted">마지막으로 틀렸을 때 선택한 답은 '+record.last+'번입니다.</p>'+explanation(x,record.last,true)
+ }finally{m=prev;photo=oldPhoto}
+ show(titleFor(k)+' · '+x.no+'번',body+'<div class="actions"><button data-do="backBook" class="secondary">오답 목록</button><button class="primary" data-do="drillOne" data-i="'+n+'">다시 풀기</button></div>')
+}
+function begin(ids){
+ if(!ids.length)return;
+ if(modal.open)modal.close();
+ db.drill={queue:[...ids],answers:{},flags:{},at:0};
+ pick=0;paint();window.scrollTo(0,0);
+}
+function exitDrill(){
+ if(modal.open)modal.close();
+ db.drill=null;pick=0;paint();window.scrollTo(0,0);
+}
+function sourceIndex(){
+ return inDrill()?part(s.queue[s.at]):[m,s.at]
+}
+function drillPanel(){
+ const cells=order.map((i)=>{
+ const r=s.answers[i],k=part(s.queue[i])[0],name=titleFor(k)+' '+items[i].no+'번';
+ return '<button title="'+name+'" aria-label="'+name+'" data-do="jump" data-i="'+i+'" class="cell '+(!r?'empty':r===items[i].correct?'good':'bad')+'" aria-current="'+(i===s.at)+'">'+(i+1)+'</button>'
+ }).join('');
+ return '<div class="row"><h2>오답 복습</h2>'+score()+'</div>'+progress()+
+ '<div class="legend"><span class="yes">정답 '+(done-wrong.length)+'</span><span class="no">오답 '+wrong.length+'</span><span class="muted">남은 문제 '+(order.length-done)+'</span></div>'+
+ (done===order.length?'<div class="status">'+(wrong.length?'이번 복습에서 '+wrong.length+'문제를 틀렸습니다.':'모두 맞혔어요!')+'</div>':'')+
+ '<div class="map drillMap">'+cells+'</div>'+(wrong.length?'<button class="secondary full" data-do="wrong">다시 틀린 '+wrong.length+'문항 풀기</button>':'')+'<button class="quiet full" data-do="notes">오답노트 보기</button><button class="secondary full" data-do="finishDrill">원래 문제로 돌아가기</button>';
+}
+function switcher(){
+ const count=recordIds().filter(id=>!db.errors[id].solved).length;
+ const label=inDrill()?'오답 다시 풀기':photo?'선별 문제 풀기':'기출문제 풀기';
+ const nav='<div class="row"><h1>'+label+'</h1><div class="tabs mainTabs"><button data-do="photo" aria-pressed="'+(photo&&!inDrill())+'">선별 복습</button><button data-do="past" aria-pressed="'+(!photo&&!inDrill())+'">기출 20회</button><button data-do="notes" aria-pressed="'+inDrill()+'">오답노트 <span>'+count+'</span></button></div></div>';
+ const files=photo?'':'<div class="inline">'+['paper','answers'].map((f,i)=>'<a href="exams/'+m+'/'+f+'.pdf" target="_blank" rel="noopener">'+icon('file')+(i?'확정답안':'문제지')+' PDF</a>').join('')+'</div>';
+ const yr=when(m)[0];
+ const selectors='<div class="inline pickers"><select id="year" aria-label="시험 연도">'+[2026,2025,2024].map(y=>'<option value="'+y+'" '+(yr===y?'selected':'')+'>'+y+'년</option>').join('')+'</select><select id="month" aria-label="기출 회차">'+months.filter(k=>when(k)[0]===yr).map(k=>'<option value="'+k+'" '+(k===m?'selected':'')+'>'+round(k)+'회 ('+when(k)[1]+'월)</option>').join('')+'</select></div>';
+ const bar=inDrill()?'<div class="status row"><span>오답 복습 '+(idx+1)+' / '+order.length+'</span><button data-do="finishDrill">복습 종료</button></div>':(photo?'':'<div class="row files">'+selectors+files+'</div>')+(s.subset?'<div class="status row"><span>'+s.mode+' · '+order.length+'문항</span><button data-do="all">전체로 돌아가기</button></div>':'');
+ $('switch').innerHTML=nav+bar
+}
+document.addEventListener('change',e=>{
+ if(e.target.id==='year')change(months.find(k=>when(k)[0]===Number(e.target.value)));
+ if(e.target.id==='notebookFilter'){reviewFilter=e.target.value;notebook()}
+});
+
 let m,s,items,q,pick=0,photo,order,idx,got,wrong,done,marks;
 function read(){
- m=db.current;photo=m==='photo';items=banks[m];
- s=db.sessions[m]??={at:0,answers:{},flags:{},subset:null};
+ if(inDrill()){
+  s=db.drill;items=s.queue.map(fetchItem);m=part(s.queue[s.at])[0];
+  s.flags=Object.fromEntries(s.queue.map((id,i)=>{const [k,n]=part(id);return [i,!!db.sessions[k]?.flags[n]]}));
+ }else{
+  m=db.current;items=banks[m];
+  s=db.sessions[m]??={at:0,answers:{},flags:{},subset:null};
+ }
+ photo=m==='photo';
  order=s.subset||items.map((_,i)=>i);
  if(!order.includes(s.at))s.at=order.find(i=>!s.answers[i])??order[0];
  idx=order.indexOf(s.at);q=items[s.at];got=s.answers[s.at];
  wrong=order.filter(i=>s.answers[i]&&s.answers[i]!==items[i].correct);
  done=order.filter(i=>s.answers[i]).length;marks=items.map((_,i)=>i).filter(i=>s.flags[i]);
 }
-function switcher(){
- const label=photo?'선별 문제 풀기':'2026년 기출 풀기';
- const head='<div class="row"><h1>'+label+'</h1><div class="tabs"><button data-do="photo" aria-pressed="'+photo+'">선별 복습 12문항</button><button data-do="past" aria-pressed="'+!photo+'">2026 기출 6회</button></div></div>';
- const exams='<div class="row files"><select aria-label="기출 시험 선택" id="month">'+months.map(k=>'<option value="'+k+'" '+(k===m?'selected':'')+'>2026년 '+Number(k)+'월</option>').join('')+'</select><div class="inline">'+['paper','answers'].map((f,i)=>'<a href="exams/'+m+'/'+f+'.pdf" target="_blank" rel="noopener">'+icon('file')+(i?'확정답안':'문제지')+' PDF</a>').join('')+'</div></div>';
- $('switch').innerHTML=head+(photo?'':exams)+(s.subset?'<div class="status row"><span>'+s.mode+' · '+order.length+'문항</span><button data-do="all">전체로 돌아가기</button></div>':'');
-}
+
 function progress(){return '<div class="progress" aria-hidden="true"><div style="width:'+done/order.length*100+'%"></div></div>'}
 function score(){return '<span class="score muted"><strong>'+done+'</strong> / '+order.length+'문항 완료</span>'}
 function panel(){
+ if(inDrill())return drillPanel();
  const legend='<div class="legend"><span class="inline yes">'+icon('tick')+'정답 '+(done-wrong.length)+'</span><span class="inline no">'+icon('x')+'오답 '+wrong.length+'</span><span class="muted">남은 문제 '+(order.length-done)+'</span></div>';
  const grid=order.map(i=>{
  const state=!s.answers[i]?'empty':s.answers[i]===items[i].correct?'good':'bad';
@@ -45,7 +145,7 @@ function info(x){
 }
 const imgSrc=x=>'exams/'+m+'/'+x.no+'.webp';
 function imageQuestion(x){
- return '<button class="paper" data-do="zoom" data-i="'+(x.no-1)+'" aria-label="문제 확대"><img width="'+x.w+'" height="'+x.h+'" src="'+imgSrc(x)+'" alt="'+Number(m)+'월 '+x.no+'번 문제와 보기"></button><div class="row paperTools"><button class="quiet" data-do="zoom" data-i="'+(x.no-1)+'">'+icon('zoom')+'문제 확대</button><a target="_blank" rel="noopener" href="exams/'+m+'/paper.pdf#page='+x.page+'">문제지 '+x.page+'쪽</a></div>';
+ return '<button class="paper" data-do="zoom" data-i="'+(x.no-1)+'" aria-label="문제 확대"><img width="'+x.w+'" height="'+x.h+'" src="'+imgSrc(x)+'" alt="'+stamp(m)+' '+x.no+'번 문제와 보기"></button><div class="row paperTools"><button class="quiet" data-do="zoom" data-i="'+(x.no-1)+'">'+icon('zoom')+'문제 확대</button><a target="_blank" rel="noopener" href="exams/'+m+'/paper.pdf#page='+x.page+'">문제지 '+x.page+'쪽</a></div>';
 }
 function explanation(x,a,library=false){
  let body='';
@@ -58,7 +158,7 @@ function explanation(x,a,library=false){
  } else {
  const tip=typeof solutions!=='undefined'&&solutions[m]?.[x.no-1];
  if(tip)body+='<h3>핵심 해설</h3><p>'+esc(tip)+'</p>';
- body+='<p class="muted" style="margin-top:12px">정답은 삼일회계법인 '+Number(m)+'월 확정답안 기준입니다. 해설은 학습용으로 작성했습니다.</p>';
+ body+='<p class="muted" style="margin-top:12px">정답은 삼일회계법인 '+stamp(m)+' 확정답안 기준입니다. 해설은 학습용으로 작성했습니다.</p>';
  }
  return '<section class="answer" aria-live="polite">'+body+'</section>';
 }
@@ -76,8 +176,9 @@ function actions(){
 }
 function paint(){
  read();remember();switcher();stats();
- const title=photo?'기출 '+q.no+'번':Number(m)+'월 '+q.no+'번';
- const sub=photo?q.topic:'2026년 회계원리';
+ document.querySelector('header .link').lastChild.textContent=inDrill()?'오답 목록':'해설 모아보기';
+ const title=photo?'기출 '+q.no+'번':round(m)+'회 '+q.no+'번';
+ const sub=photo?q.topic:stamp(m)+' · 회계원리';
  $('quiz').innerHTML='<div class="row"><div class="tagrow"><span class="badge">'+title+'</span><span class="muted">'+esc(sub)+'</span></div><button data-do="flag" class="bookmark" aria-label="북마크" aria-pressed="'+!!s.flags[s.at]+'">'+icon('flag')+'</button></div>'+
  (photo?'<h2 class="stem">'+esc(q.stem)+'</h2>'+info(q):imageQuestion(q))+choices()+(got?explanation(q,got):'')+actions()+
  (photo?'<p class="muted" style="margin-top:15px">2025년 3월 기출 기반 · 선별 복습 '+(idx+1)+' / '+order.length+'</p>':'');
@@ -95,20 +196,29 @@ function show(title,body,big=false){
  if(!modal.open)modal.showModal();modal.scrollTop=0;
 }
 function move(i){if(modal.open)modal.close();s.at=i;pick=0;paint();window.scrollTo(0,0)}
-function change(k){db.current=k;if(k!=='photo')db.last=k;pick=0;paint();window.scrollTo(0,0)}
+function change(k){db.drill=null;db.current=k;if(k!=='photo')db.last=k;pick=0;paint();window.scrollTo(0,0)}
 function subset(indices,label){
  s.subset=indices;s.mode=label;for(const i of indices)delete s.answers[i];move(indices[0]);
 }
 function review(){
- show(photo?'선별 복습 해설':'2026년 '+Number(m)+'월 해설',items.map((x,i)=>'<details><summary>'+x.no+'번 · '+(photo?esc(x.topic):'정답 '+x.correct+'번')+'</summary>'+(photo?'<p>'+esc(x.stem)+'</p>'+info(x):'<img loading="lazy" src="'+imgSrc(x)+'" alt="'+x.no+'번 문제" style="width:100%">')+explanation(x,s.answers[i],true)+'<button class="secondary" data-do="open" data-i="'+i+'">이 문제로 이동</button></details>').join(''));
+ if(inDrill())return notebook(true);
+ show(photo?'선별 복습 해설':titleFor(m)+' 해설',items.map((x,i)=>'<details><summary>'+x.no+'번 · '+(photo?esc(x.topic):'정답 '+x.correct+'번')+'</summary>'+(photo?'<p>'+esc(x.stem)+'</p>'+info(x):'<img loading="lazy" src="'+imgSrc(x)+'" alt="'+x.no+'번 문제" style="width:100%">')+explanation(x,s.answers[i],true)+'<button class="secondary" data-do="open" data-i="'+i+'">이 문제로 이동</button></details>').join(''));
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-do]');if(!b||b.disabled)return;
  const op=b.dataset.do,i=Number(b.dataset.i);
+ if(op==='notes')return notebook(true);
+ if(op==='backBook')return notebook();
+ if(op==='todo'||op==='mastered'){solvedFilter=op==='mastered';return notebook()}
+ if(op==='inspect')return inspectNote(i);
+ if(op==='drillOne')return begin([visibleIds[i]]);
+ if(op==='drillAll')return begin(visibleIds);
+ if(op==='finishDrill')return exitDrill();
+ if(op==='wrong'&&inDrill())return begin(wrong.map(i=>s.queue[i]));
  if(op==='photo'||op==='past')return change(op==='photo'?'photo':db.last);
  if(op==='choose'&&!got){pick=Number(b.dataset.n);document.querySelectorAll('.choice').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.n)===pick));document.querySelector('[data-do=grade]').disabled=false;return}
  if(op==='grade'&&pick&&!got){
- s.answers[s.at]=pick;pick=0;paint();
+ const [source,item]=sourceIndex();graded(source,item,pick);s.answers[s.at]=pick;pick=0;paint();
  const ans=document.querySelector('#quiz .answer');if(ans.getBoundingClientRect().bottom>innerHeight-24)window.scrollBy(0,Math.max(0,ans.getBoundingClientRect().top-innerHeight*.33));return}
  if(op==='next'){
  if(idx+1<order.length)return move(order[idx+1]);
@@ -118,17 +228,17 @@ document.addEventListener('click',e=>{
  }
  if(op==='prev'&&idx)return move(order[idx-1]);
  if(op==='retry'){delete s.answers[s.at];return move(s.at)}
- if(op==='flag'){s.flags[s.at]=!s.flags[s.at];b.setAttribute('aria-pressed',!!s.flags[s.at]);read();remember();stats();return}
+ if(op==='flag'){const [source,item]=sourceIndex();s.flags[s.at]=!s.flags[s.at];db.sessions[source].flags[item]=s.flags[s.at];b.setAttribute('aria-pressed',!!s.flags[s.at]);read();remember();stats();return}
  if(op==='open'){s.subset=null;return move(i)}
  if(op==='jump')return move(i);
  if(op==='all'){s.subset=null;return move(s.at)}
  if(op==='wrong'&&wrong.length)return subset(wrong,'오답 복습');
  if(op==='marked'&&marks.length)return subset(marks,'북마크 복습');
  if(op==='map')return show('문제 목록',panel());
- if(op==='reset')return show('처음부터 풀까요?','<p>현재 '+(photo?'선별 복습 12문항':Number(m)+'월 40문항')+'의 풀이 기록을 지웁니다. 북마크와 다른 세트의 기록은 유지됩니다.</p><div class="actions"><button class="secondary" data-do="close">취소</button><button class="primary" data-do="clear">처음부터 풀기</button></div>');
+ if(op==='reset')return show('처음부터 풀까요?','<p>현재 '+(photo?'선별 복습 12문항':titleFor(m)+' 40문항')+'의 풀이 기록을 지웁니다. 북마크와 다른 세트의 기록은 유지됩니다.</p><div class="actions"><button class="secondary" data-do="close">취소</button><button class="primary" data-do="clear">처음부터 풀기</button></div>');
  if(op==='clear'){s.subset=null;s.answers={};return move(0)}
  if(op==='library')return review();
- if(op==='zoom')return show(Number(m)+'월 '+items[i].no+'번 · 눌러서 배율 변경','<div class="zoomArea"><button data-do="size"><img src="'+imgSrc(items[i])+'" alt="확대된 기출문제"></button></div>',true);
+ if(op==='zoom')return show(stamp(m)+' '+banks[m][i].no+'번 · 눌러서 배율 변경','<div class="zoomArea"><button data-do="size"><img src="'+imgSrc(banks[m][i])+'" alt="확대된 기출문제"></button></div>',true);
  if(op==='size')return b.querySelector('img').classList.toggle('fit');
  if(op==='close')modal.close();
 });

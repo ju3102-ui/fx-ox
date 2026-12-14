@@ -28,3 +28,18 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;paddin
 @media(max-width:620px){.shell{padding:0 14px}header .shell{height:60px}.brand{font-size:17px;gap:7px}.brand svg{width:29px}.link{font-size:14px;gap:5px}.ic{width:17px;height:17px}#switch>.row:first-child{display:block}#switch h1{display:none}.tabs button{flex:1;padding:10px 2px;font-size:15px}#switch{padding:15px 0 1px}.files{gap:6px;margin-top:10px}.files select{font-size:16px;padding:8px 6px}.files .inline{gap:12px}.files a{font-size:14px;min-height:40px;gap:4px}.files .ic{width:16px}.score strong{font-size:16px}
 article{padding:17px 16px 18px;border-radius:18px}.stem{font-size:19px;line-height:1.55;margin:15px 0 18px}.tagrow{gap:7px}.badge{font-size:13px;padding:5px 8px}.tagrow .muted{font-size:13px}.choices{gap:9px}.choice{font-size:16px;min-height:55px;padding:12px;gap:10px}.n{width:26px;height:26px;font-size:14px}.actions{gap:8px;margin-top:19px;padding-top:16px}.actions .primary{min-width:105px;padding:12px 14px}.actions .secondary{padding:10px 13px}.actions .quiet{font-size:14px}.facts,blockquote,.formula{font-size:15px;padding:12px}.paper{margin-top:15px;width:calc(100% + 12px);margin-left:-6px}.modalBody,.modalHead{padding:16px}.answer p,.answer li{font-size:16px}.verdict{font-size:16px;padding:13px 10px}footer{font-size:13px}dialog{border-radius:18px}}
 @media(max-width:365px){.shell{padding:0 9px}.brand{font-size:16px}.files a .ic{display:none}.answers4{gap:5px}.actions .primary{min-width:92px}.map{gap:6px}.tagrow .muted{font-size:12px}.answers4 .choice{padding:6px 1px}}
+
+/* 연도 및 회차 선택, 오답 목록과 복습 상태. build_history_review_20261214.py에서 추가 */
+#switch .pickers{gap:7px}
+.mainTabs span{font-variant-numeric:tabular-nums;background:white;color:#414fc3;min-width:21px;line-height:21px;border-radius:20px;font-size:13px}
+.mainTabs button[aria-pressed=true] span{background:var(--wash)}
+.notebook{display:grid;gap:13px;grid-template-columns:minmax(0,1fr)}
+.notebook select{font-size:16px;width:100%}
+.bookTabs button{flex:1;padding:12px 2px}
+.noteItem{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px;padding:12px 0;border-top:1px solid var(--line)}
+.noteBtns{display:flex;align-items:center;gap:12px}
+.blankNote{padding:25px 15px;border-radius:12px;background:var(--soft);text-align:center}
+.drillMap{max-height:43vh;overflow:auto;padding:2px}
+@media(max-width:700px){.mainTabs button{padding:10px 12px}.mainTabs button:last-child{flex:1.25}.files .pickers{width:100%}.pickers select{flex:1;min-width:0;padding-left:12px}.files .inline:not(.pickers){gap:20px;justify-content:center;width:100%}.bookTabs button{font-size:14px}.noteBtns{margin-left:auto}}
+@media(max-width:430px){.mainTabs button{font-size:14px;padding:10px 1px;gap:3px}.noteItem{font-size:15px}.noteBtns{gap:6px}.notebook .noteBtns .secondary{font-size:14px!important;min-height:40px!important}}
+@media(max-width:365px){.mainTabs{gap:1px}.mainTabs button{font-size:13px}.mainTabs span{min-width:18px;font-size:12px}.bookTabs button{font-size:13px}}
