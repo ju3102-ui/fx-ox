@@ -30,6 +30,13 @@
 <button class="link" data-do="library"><svg class="ic"><use href="#library"/></svg>해설 모아보기</button>
 </div></header>
 <main class="shell">
+<!-- 아침 복습용 별도 시험지. 기존 회차와 답안 저장소는 그대로 유지. -->
+<a id="final20entry" href="./final20.html" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#293781;color:white;border-radius:16px;padding:13px 16px;text-decoration:none;margin:16px 0 0;line-height:1.4">
+<span><strong style="color:white;display:block;font-size:18px">최종 20문제</strong><span style="display:block;color:#e1e7ff;font-size:13px;margin-top:3px">기출 선별 · 권장 25분 · 일괄 채점</span></span>
+<span id="final20text" style="color:#162156;background:#ffda7b;border-radius:11px;padding:10px 13px;font-size:15px;font-weight:800;white-space:nowrap">풀기 →</span></a>
+<script>
+(()=>{function updateFinalEntry(){try{const entry=JSON.parse(localStorage.getItem('sam-final20-20261219-v1'));const count=entry?.a?.filter(Boolean).length||0;document.getElementById('final20text').textContent=entry?.done?'결과 보기 →':count?'이어서 →':'풀기 →'}catch{}}updateFinalEntry();window.addEventListener('pageshow',updateFinalEntry);window.addEventListener('storage',updateFinalEntry)})();
+</script>
 <section id="switch"></section>
 <div id="mobile"></div>
 <div class="layout"><article class="card" id="quiz" aria-label="문제 풀이"></article><aside class="card" id="side"></aside></div>
