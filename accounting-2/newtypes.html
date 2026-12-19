@@ -1,0 +1,244 @@
+<!-- 용도 시험 직전 선별 기출 20문항. 입력 검수 자료. 출력 newtypes.html. 실행 python3 scripts/build_newtypes_20261219.py -->
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ffffff">
+<title>미풀이 기출 · 회계관리 2급</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#18213c;--muted:#53617a;--blue:#414ed1;--green:#067553;--red:#b12e42;--line:#dce2f0;--size:18px}
+body{margin:0;background:#f4f6fc;color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.023em;word-break:keep-all;overflow-wrap:anywhere;padding-bottom:calc(108px + env(safe-area-inset-bottom))}
+button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;letter-spacing:inherit}
+button{background:white;border:1px solid var(--line);padding:9px 13px;border-radius:12px;min-height:43px;font-weight:680}button:hover{border-color:var(--blue)}button:focus-visible,a:focus-visible{outline:3px solid #eb912c;outline-offset:2px}
+button:disabled{cursor:default;opacity:1}a{text-decoration:none}
+header,.bottom{background:#fff;z-index:10}header{position:sticky;top:0;border-bottom:1px solid var(--line)}.bottom{position:fixed;bottom:0;left:0;right:0;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:850px;padding:0 22px;margin:auto}
+.bar,.flex,.tools,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}.bar{min-height:61px}.bar a{font-weight:720;font-size:16px}.tools{gap:6px}.tools button{font-size:15px;padding:6px 10px;min-height:37px}
+.progress{height:4px;background:#e4e8f7}.progress span{display:block;height:100%;background:#505bdd;transition:width .16s}
+.hero{background:#243274;border-radius:20px;color:white;padding:24px 26px;margin-top:18px}.hero h1{margin:0;font-size:29px;line-height:1.3;letter-spacing:-.05em}.hero p{font-size:15px;color:#e9edff;margin:8px 0 0}.hero .eyebrow{font-size:14px;color:#ffda7b;font-weight:780;margin-bottom:8px}.hero strong{color:#ffda7b}
+.hero button{margin-top:14px;background:#fff;color:#243274;border:none}.status{color:var(--muted);font-size:13.5px;padding:11px 2px;line-height:1.5}
+#summary{scroll-margin:75px}.filters{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 12px}.filters button{font-size:15px;padding:7px 12px}
+article{background:white;border:1px solid var(--line);border-radius:19px;padding:23px 25px;margin-bottom:16px;scroll-margin-top:78px;box-shadow:0 3px 12px #20326c04}
+.num{font-size:16px;font-weight:810;color:var(--blue);display:flex;gap:10px;align-items:center}.source{color:var(--muted);font-weight:550;font-size:14px}.flag{font-size:14px;min-height:38px;padding:5px 10px;color:#526081}.flag[aria-pressed=true]{background:#fff3ce;color:#825300;border-color:#f5ce67}
+h2{font-size:calc(var(--size) + 1px);line-height:1.54;margin:13px 0 15px;letter-spacing:-.025em}
+.facts{margin:12px 0 17px;padding:15px 17px;background:#f3f6fc;border-radius:12px;font-size:calc(var(--size) - 1px)}.facts div+div{margin-top:5px}
+table{border-spacing:0;width:100%;table-layout:fixed;font-variant-numeric:tabular-nums;font-size:calc(var(--size) - 1px);margin:10px 0 16px;line-height:1.44;border:1px solid #dae1ee;border-radius:10px;overflow:hidden}
+td,th{padding:7px 11px;text-align:left}tr+tr>*{border-top:1px solid #dae1ee}th{background:#f0f3fb;font-weight:700;color:#364669}td.right{text-align:right}
+.grid td,.grid th{text-align:center;padding:8px 2px;font-size:calc(var(--size) - 2px);word-break:normal}.grid :is(th,td)+:is(th,td){border-left:1px solid #dae1ee}.grid td[colspan]{text-align:left;padding-left:9px}
+.choice{display:flex;width:100%;gap:11px;padding:13px 14px;align-items:flex-start;min-height:54px;text-align:left;font-size:var(--size);font-weight:500;margin-top:9px;border:1.5px solid #d9dfed;background:#fff;line-height:1.5}
+.choice span:nth-child(2){flex:1;min-width:0;white-space:pre-line}
+.circle{border:1px solid #ccd4e6;background:#f4f6fc;color:#41516c;font-size:15px;font-weight:720;display:inline-flex;align-items:center;justify-content:center;flex:0 0 26px;height:26px;border-radius:100%}
+.choice.pick,.filters .on,.map .pick{background:#eff1ff;color:#2e3db1;border-color:#515dde}
+.choice.pick .circle,.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.choice.correct,.map .correct{background:#e7f7f0;border-color:#4ea688;color:#075941}.correct .circle{background:var(--green);color:white;border-color:var(--green)}
+.choice.wrong,.map .wrong{background:#fff1f3;border-color:#df8290;color:#9e2338}.wrong .circle{background:var(--red);color:white;border-color:var(--red)}
+.reason{margin-top:16px;border-top:1px solid var(--line);padding-top:17px;font-size:var(--size)}
+.reason .result{color:var(--green);font-weight:770;font-size:16px}.reason .miss{color:var(--red)}.reason h3{font-size:var(--size);margin:10px 0 7px;color:#283988}.reason p{margin:8px 0}.reason .why{padding:12px 14px;background:#f2f5fb;border-radius:11px;font-size:calc(var(--size) - 1px)}.why b{color:#3d4d8a}
+.bottom .bar{padding-block:11px;min-height:70px}.bottom button{font-size:16px;min-height:47px}.bottom .primary{flex:1}#count{font-weight:780;min-width:74px}
+dialog{border:0;border-radius:22px;padding:23px;max-width:min(465px,94vw);width:100%;max-height:85dvh;color:var(--ink)}
+dialog::backdrop{background:#0c173a78}dialog h2{margin:0}dialog p,.foot{font-size:15px;color:var(--muted)}dialog p{margin:14px 0}
+.map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.map button{height:46px;padding:4px}.map .marked{box-shadow:inset 0 -4px #f2bd43}.map .wrong,.map .correct{font-size:15px}
+.end{width:100%;padding:14px;margin:2px 0}.foot{padding:14px 4px;text-align:center}.alert{padding:14px;background:white;border-radius:14px;color:var(--muted)}
+@media(max-width:580px){.wrap{padding:0 12px}.hero{padding:18px;margin-top:13px;border-radius:16px}.hero h1{font-size:26px}.hero p{font-size:14.5px}article{padding:16px 14px;border-radius:16px;margin-bottom:13px}.choice{padding:12px 10px;gap:9px}.facts{padding:12px}.bar{min-height:55px;gap:7px}.bar a{font-size:15px}.tools button{padding:5px 9px}.source{font-size:13.5px}.num{gap:7px}.bottom button{font-size:15px;padding:9px}#count{font-size:15px;min-width:60px}.flag{padding:5px 8px}.grid th,.grid td{font-size:calc(var(--size) - 3px)}.filters button{padding:6px 9px}}
+@media(max-width:356px){.wrap{padding:0 9px}article{padding:14px 11px}.num{align-items:start;flex-direction:column;gap:0}.tools button{font-size:14px;padding:5px 8px}td,th{padding:7px}.bar a{font-size:14px}.choice{padding:10px 9px}}
+#choose{margin-top:12px;font-size:15px;border:1px solid #cfdede;background:white;padding:12px 15px;border-radius:14px}#choose summary{color:#085c56;cursor:pointer;font-weight:750}#choose p{line-height:1.55;color:#506170}#notice:empty{display:none}.years{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}.years label{display:flex;align-items:center;padding:8px 10px;border-radius:9px;background:#eff6f5;font-size:15px;min-height:43px;cursor:pointer}.years input{margin-right:5px;accent-color:#07655b;width:17px;height:17px}.hero{background:#095953}.hero button{color:#085c56}.hero h1{font-size:clamp(22px,6.8vw,31px)}[hidden]{display:none!important}.choice span,td,th,.facts div{overflow-wrap:anywhere}#choose button{font-size:14px}.source{overflow-wrap:anywhere}
+</style></head>
+<body>
+<header><div class="wrap bar"><a href="./">‹ 기출 연습장</a><div class="tools"><button id="minus" aria-label="글자 작게">가−</button><button id="plus" aria-label="글자 크게">가＋</button><button id="sheet">답안지</button></div></div>
+<div class="progress"><span id="meter"></span></div></header>
+<main class="wrap"><section id="summary"></section><details id="choose"></details><div class="status" id="state" role="status"></div><div id="filters" class="filters"></div><div id="paper"></div><button class="end primary" id="end"></button>
+<div class="foot">2024·2026년 삼일회계법인 회계관리 2급 기출 선별<br>문항 번호와 보기는 원회차 기준이며 일부 문장과 표는 모바일용으로 다듬었습니다. 채점 결과는 기존 회차와 별도로 저장됩니다.</div></main>
+<div class="bottom"><div class="wrap bar"><span id="count" aria-live="polite"></span><button id="jump">미응답 이동</button><button class="primary" id="submit"></button></div></div>
+<dialog id="popup"></dialog>
+<script>
+'use strict';
+const pool=[{"id":"O20","month":"01","source":"2026년 1회(1월) 20번","title":"㈜삼일의 전 임직원이 퇴사할 경우 지급하여야 할 퇴직금은 당기 말 현재 14,000,000원으로 추정된다. 기중에 퇴사한 임직원에게 퇴직금 1,500,000원을 지급했다면, ㈜삼일의 당기 손익계산서에 퇴직급여로 계상될 금액은 얼마인가(단, 기초 시점의 퇴직급여충당부채 잔액은 9,500,000원이었다)?","g":[],"v":["1,500,000원","4,500,000원","6,000,000원","8,000,000원"],"answer":3,"summary":"퇴직급여는 기말에 더 쌓아야 할 금액이다.","work":"기초 충당부채 950만 원 중 150만 원을 퇴직자에게 지급해 800만 원이 남는다. 기말 필요액 1,400만 원에서 800만 원을 빼면 퇴직급여는 600만 원이다.","trap":"기중 지급액을 먼저 충당부채에서 빼야 한다. 450만 원은 이 지급액을 빠뜨린 값이다."},{"id":"Q35","month":"05","source":"2026년 3회(5월) 35번","title":"다음의 경우 감사인이 표명한 감사의견으로 옳은 것은?","g":["우리의 의견으로는, 회사의 재무제표는 근거문단에 기술된 사항이 미치는 영향을 제외하고는 ABC 주식회사의 20X1년 12월 31일과 20X0년 12월 31일 현재의 재무상태, 동일로 종료되는 양 보고기간의 재무성과 및 현금흐름을 일반기업회계기준에 따라 중요성의 관점에서 공정하게 표시하고 있습니다."],"v":["적정의견","한정의견","부적정의견","의견거절"],"answer":2,"summary":"‘제외하고는 공정하게 표시’가 한정의견의 단서다.","work":"일부 사항의 영향을 빼면 나머지는 공정하다고 의견을 냈다. 이 사례의 왜곡표시는 중요하지만 재무제표 전반에 광범위하지 않다는 뜻이다.","trap":"중요하고 광범위한 왜곡이 확인되면 부적정의견, 충분한 증거를 얻지 못해 가능한 영향이 중요하고 광범위하면 의견거절이다."},{"id":"R18","month":"06","source":"2026년 4회(6월) 18번","title":"다음 중 20X1년 12월 1일의 회계처리로 가장 옳은 것은?","g":["㈜삼일은 20X1년 12월 1일 상품을 판매하면서 3,300,000원(부가가치세 300,000원 포함)을 어음으로 수령하였다."],"v":["차변 / 매출채권 3,300,000원 / 대변 / 매출 3,000,000원 / 대변 / 예수금 300,000원","차변 / 매출채권 3,300,000원 / 대변 / 매출 3,300,000원","차변 / 매출채권 3,300,000원 / 대변 / 매출 3,000,000원 / 대변 / 미지급금 300,000원","차변 / 매출채권 3,000,000원 / 차변 / 예수금 300,000원 / 대변 / 매출 3,300,000원"],"answer":1,"summary":"어음은 총액으로 받고 매출과 부가세는 나눠 적는다.","work":"차변에 매출채권 330만 원을 기록한다. 대변에는 공급가액인 매출 300만 원과 대신 받은 부가세인 예수금 30만 원을 적는다. 양쪽이 330만 원으로 같다.","trap":"부가세는 회사의 매출에서 제외한다. 상품 판매로 받은 어음이므로 받을어음은 매출채권에 포함된다."},{"id":"S24","month":"07","source":"2026년 5회(7월) 24번","title":"㈜서울은 ㈜부산에 20X1년 중 상품 100개를 개당 6,000원씩 600,000원에 판매하였다. 이 중 9개가 불량품으로 판명되어 반품되었으며, 10개는 품질이 떨어져 개당 500원씩 깎아주었다. 동 거래에 대하여 ㈜서울이 20X1년에 인식할 매출액은 얼마인가?","g":[],"v":["541,000원","546,000원","575,000원","600,000원"],"answer":1,"summary":"반품은 판매가 전액, 에누리는 깎아 준 금액만 차감한다.","work":"총매출 600,000원에서 반품 9개 × 6,000원 = 54,000원과 에누리 10개 × 500원 = 5,000원을 뺀다. 순매출은 541,000원이다.","trap":"546,000원은 반품만 반영한 값이다. 에누리를 받은 10개는 판매 수량에 남는다."},{"id":"T20","month":"09","source":"2026년 6회(9월) 20번","title":"㈜삼일은 전기에 발행하였던 사채를 당기 중 중도상환하였다. 사채의 중도상환으로 발생한 사채상환손익을 구하면 얼마인가(단, 기간경과에 따른 지급이자 부분은 고려하지 않는다)?","g":["ㄱ. 액면금액","20,000,000원","ㄴ. 상환 시 사채할인발행차금 잔액","4,500,000원","ㄷ. 상환가액","17,000,000원"],"v":["상환손실 1,500,000원","상환이익 1,500,000원","상환손실 3,000,000원","상환이익 3,000,000원"],"answer":1,"summary":"상환가액은 상환 직전 장부금액과 비교한다.","work":"사채할인발행차금 잔액을 액면에서 차감한다. 2,000만 − 450만 = 1,550만 원이다. 부채 1,550만 원을 없애려고 1,700만 원을 지급해 150만 원의 상환손실이 발생한다.","trap":"액면 2,000만 원과 비교하면 300만 원 이익으로 잘못 판단한다. 할증발행차금 잔액이라면 액면에 더한다."},{"id":"O33","month":"01","source":"2026년 1회(1월) 33번","title":"다음 중 손익계정 및 재무상태표 계정의 마감에 관한 설명으로 옳은 것은?","g":[],"v":["집합손익계정의 차변에는 비용계정의 잔액을, 대변에는 수익계정의 잔액을 기록한다.","장부를 마감하게 되면 손익계정과 재무상태표계정 잔액이 모두 0이 된다.","집합손익계정의 대변과 차변의 차액은 당기순이익(순손실)이 되며 자본조정계정으로 대체한다.","영구계정에 대하여 해당 계정의 원래 잔액이 있던 변에 차기이월이라고 기재한다."],"answer":1,"summary":"집합손익은 차변에 비용, 대변에 수익을 모은다.","work":"비용을 없애는 분개는 차변 집합손익, 대변 비용이다. 수익을 없앨 때는 차변 수익, 대변 집합손익이다. 대변이 더 크면 순이익이다.","trap":"순손익은 이익잉여금으로 대체한다. 자산·부채·자본은 다음 기로 이월하며 차기이월은 잔액의 반대쪽에 적는다."},{"id":"Q19","month":"05","source":"2026년 3회(5월) 19번","title":"다음은 ㈜삼일의 20X1년 7월 1일에 발생한 차입금 관련 자료이다. 날짜별 회계처리 중 가장 옳지 않은 것은(단, ㈜삼일의 회계기간은 1월 1일부터 12월 31일까지이다)?","g":["ㄱ. 차입금 : 23,000,000원","ㄴ. 만 기 : 3년(원금 만기 일시 상환조건)","ㄷ. 이자율 : 12 %(*), 매년 6월 30일 이자지급조건 (*)시장이자율과 액면이자율은 동일하다고 가정한다."],"v":["20X1년 7월 1일 차변 / 현금 23,000,000원 / 대변 / 장기차입금 23,000,000원","20X1년 12월 31일 차변 / 이자비용 1,380,000원 / 대변 / 미지급이자 1,380,000원","20X2년 6월 30일 차변 / 이자비용 2,760,000원 / 대변 / 현금 2,760,000원","20X2년 12월 31일 차변 / 이자비용 1,380,000원 / 대변 / 미지급이자 1,380,000원"],"answer":3,"summary":"이자를 지급하는 날에는 작년에 잡은 부채부터 없앤다.","work":"1년 이자는 2,300만 × 12% = 276만 원이다. 전년 말에 6개월분 138만 원을 비용으로 잡았다. 6월 30일 분개는 차변 미지급이자 138만 원과 이자비용 138만 원, 대변 현금 276만 원이다.","trap":"옳지 않은 분개를 고른다. 276만 원 전액을 올해 비용으로 잡으면 전년 몫 138만 원을 중복 인식한다."},{"id":"R32","month":"06","source":"2026년 4회(6월) 32번","title":"㈜삼일은 20X1년의 당기순이익을 390,000원으로 계산하였으나, 여기에는 다음 거래의 결산수정 회계처리가 반영되지 않았다. 수정사항을 반영할 경우의 당기순이익을 계산하면 얼마인가?","g":["• 20X1년 10월 1일에 1년분 보험료 120,000원을 지급하고 전액 비용처리 하였다.","• 미수취한 이자수익 발생액 40,000원을 인식하지 않았다."],"v":["320,000원","400,000원","520,000원","580,000원"],"answer":3,"summary":"비용 과다와 수익 누락을 고치면 둘 다 순이익이 늘어난다.","work":"10월부터 12월까지 3개월분 보험료만 올해 비용이다. 다음 해 몫 12만 × 9/12 = 9만 원을 선급비용으로 돌린다. 미수 이자수익 4만 원도 더해 39만 + 9만 + 4만 = 52만 원이다.","trap":"보험료는 이미 전액 비용 처리했다. 올해 몫 3만 원을 또 빼면 중복이다."},{"id":"S18","month":"07","source":"2026년 5회(7월) 18번","title":"다음의 거래를 분개할 때 빈칸에 알맞은 계정과목으로 옳은 것은?","g":["급여 지급일에 총급여 1,500,000원 중에서 근로소득세 8,000원, 주민세 800원, 건강보험료 25,000원, 국민연금 50,000원을 차감한 잔액을 현금으로 지급하였다.","(차) 급여 1,500,000원","(대) 현금 1,416,200원","(대) (　　　　) 83,800원"],"v":["복리후생비","세금과공과","예수금","선수수익"],"answer":3,"summary":"직원에게서 공제해 대신 납부할 돈은 예수금이다.","work":"급여 비용은 세전 총액 1,500,000원이다. 8,000 + 800 + 25,000 + 50,000 = 83,800원을 공제하고 1,416,200원을 현금으로 지급한다. 차액은 대변 예수금이다.","trap":"직원 부담분을 잠시 맡은 부채다. 회사가 별도로 부담하는 보험료와 구별한다."},{"id":"T24","month":"09","source":"2026년 6회(9월) 24번","title":"다음 공사와 관련하여 20X1년에 인식할 공사이익을 계산하면 얼마인가?","g":["1. 공사기간 : 20X1년 1월 1일 ~ 20X3년 12월 31일","2. 계약금액 : 90,000,000원","3. 총공사예정원가 : 75,000,000원","4. 공사는 매년 1/3씩 진행된다.","5. 20X1년에 발생한 공사원가는 25,000,000원이다."],"v":["5,000,000원","15,000,000원","25,000,000원","30,000,000원"],"answer":1,"summary":"공사이익을 물으면 공사수익에서 원가까지 뺀다.","work":"첫해 진행률은 2,500만 ÷ 7,500만 = 1/3이다. 첫해 공사수익은 9,000만 × 1/3 = 3,000만 원이다. 당기원가 2,500만 원을 빼면 500만 원이 남는다.","trap":"3,000만 원은 첫해 수익, 1,500만 원은 공사 전체의 예상이익이다."},{"id":"S22","month":"07","source":"2026년 5회(7월) 22번","title":"다음은 ㈜삼일의 20X1년 말 재무상태표에서 발췌한 자본의 계정 잔액이다. 해당 계정 중 이익잉여금으로 보고될 금액을 합계하면 얼마인가?","g":["자본금","10,000,000원","주식발행초과금","20,000,000원","임의적립금","30,000,000원","자기주식","1,000,000원","미처분이익잉여금","10,000,000원","이익준비금","3,000,000원"],"v":["40,000,000원","42,000,000원","43,000,000원","44,000,000원"],"answer":3,"summary":"이익잉여금 안에 있는 계정만 합한다.","work":"임의적립금 3,000만 + 미처분이익잉여금 1,000만 + 이익준비금 300만 = 4,300만 원이다. 세 항목은 모두 벌어들인 이익 중 회사에 남아 있는 금액이다.","trap":"주식발행초과금은 자본잉여금이다. 자기주식은 자본조정 항목이므로 이익잉여금 합계에서 차감하지 않는다."},{"id":"S28","month":"07","source":"2026년 5회(7월) 28번","title":"법인세비용은 경영활동의 결과인 일정기간에 벌어들인 소득에 대하여 부과하는 세금이므로 경영활동이 보고되는 기간에 비용으로서 인식되어야 한다. 결산일에 이루어져야 할 분개로서 가장 옳은 것은(단, 중간예납세액을 미리 납부하였다고 가정하고, 이연법인세는 고려하지 않는다)?","g":[],"v":["차변 / 법인세비용 XXX / 대변 / 선급법인세 XXX / 대변 / 미지급법인세 XXX","차변 / 선급법인세 XXX / 대변 / 현금 XXX","차변 / 미지급법인세 XXX / 대변 / 현금 XXX","차변 / 미지급법인세 XXX / 대변 / 선급법인세 XXX"],"answer":1,"summary":"결산할 때 이미 낸 법인세를 정리하고 미납액을 부채로 잡는다.","work":"차변에 당기 법인세비용 전액, 대변에 선급법인세와 미지급법인세를 적는다. 예를 들어 당기 세금이 100만 원이고 30만 원을 미리 냈다면 대변은 30만 원과 70만 원으로 나뉜다.","trap":"②는 중간예납 당시의 분개이고 ③은 확정한 부채를 나중에 현금으로 납부할 때의 분개다."},{"id":"A40","month":"y2024-01","source":"2024년 1회(1월) 40번","title":"다음 자료를 이용하여 주당순이익(EPS)을 계산하면 얼마인가?","g":["ㄱ. 매출액 150,000,000원","ㄴ. 영업이익 90,000,000원","ㄷ. 당기순이익 60,000,000원","ㄹ. 유통보통주식수 6,000주","ㅁ. 우선주식수 3,000주"],"v":["10,000원","15,000원","25,000원","30,000원"],"answer":1,"summary":"주당순이익의 분모는 가중평균 유통보통주식수다.","work":"문제에 우선주 배당이나 주식수 변동에 대한 별도 조건이 없다. 당기순이익 6,000만 원을 유통보통주 6,000주로 나누면 1주당 10,000원이다.","trap":"우선주 3,000주를 분모에 더하지 않는다. 우선주 배당금이 주어지면 보통주 귀속 이익을 구할 때 고려한다."},{"id":"B9","month":"y2024-03","source":"2024년 2회(3월) 9번","title":"다음 자료에 의한 유가증권의 취득원가는 얼마인가?","g":["단기매매차익을 목적으로 시장성 있는 주식 10주를 주당 30,000원에 구입하면서 수수료로 증권회사에 25,000원을 지급하고, 거래세로 5,000원을 지급하였다."],"v":["300,000원","305,000원","325,000원","330,000원"],"answer":1,"summary":"단기매매증권은 매입 당시 공정가치로 기록한다.","work":"주당 30,000원 × 10주 = 300,000원이다. 이 문제의 단기매매증권 취득 수수료 25,000원과 거래세 5,000원은 당기비용으로 처리한다.","trap":"지급액 330,000원과 증권 취득원가 300,000원을 구분한다. 단기매매 목적이라는 조건이 핵심이다."},{"id":"C6","month":"y2024-05","source":"2024년 3회(5월) 6번","title":"다음은 ㈜삼일의 20X1년 발생 거래의 내역이다. 20X1년 말 총계정원장 상 현금잔액을 계산하면 얼마인가(단, 전기 말 ㈜삼일의 현금잔액은 2,000원이었다)?","g":["ㄱ. 20X1. 3. 5 : 전기 발생한 매출채권 중 1,500원을 회수하다.","ㄴ. 20X1. 5.17 : 1,200원 상당 재고자산을 외상매입하다.","ㄷ. 20X1. 8. 1 : 2,500원 매출 대금을 받을어음으로 수령하다.","ㄹ. 20X1.12.31 : 직원에 대한 급여 800원을 현금으로 지급하다."],"v":["2,700원","3,700원","4,000원","5,200원"],"answer":1,"summary":"현금 계정에 들어오거나 나간 거래만 표시한다.","work":"기초 현금 2,000원에 매출채권 회수 1,500원을 더하고 현금 급여 800원을 빼면 기말 현금은 2,700원이다.","trap":"외상매입은 매입채무가 늘고 어음 수취는 받을어음이 늘어난다. 둘 다 현금 잔액에 영향이 없다."},{"id":"D10","month":"y2024-06","source":"2024년 4회(6월) 10번","title":"다음 중 괄호 안에 들어갈 단어로 옳은 것은?","g":["( )은 매입자로 하여금 일정기간 사용한 후에 매입 여부를 결정하라는 조건으로 판매한 상품이다. ( )은 비록 상품에 대한 점유는 이전되었으나 매입자가 매입의사표시를 하기 전까지는 판매되지 않은 것으로 보아 판매자의 재고자산에 포함한다."],"v":["재공품","미착상품","적송품","시송품"],"answer":4,"summary":"써 본 뒤 살지 결정하는 상품은 시송품이다.","work":"시용판매에서는 고객이 사용해 보고 매입 의사를 표시하기 전까지 판매자의 재고로 남는다. 물건을 건넨 날과 매출을 인식하는 날이 달라질 수 있다.","trap":"적송품은 판매를 위탁해 보낸 상품이다. 미착상품은 운송 중인 상품이고 재공품은 생산 중인 제품이다."},{"id":"D24","month":"y2024-06","source":"2024년 4회(6월) 24번","title":"다음은 ㈜삼일의 20X1년 1월 1일부터 20X1년 12월 31일까지의 재무정보이다. 자료를 바탕으로 당기 총수익을 계산하면 얼마인가?","g":["기초자산","370,000원","기초부채","90,000원","기말자산","500,000원","기말부채","60,000원","총비용","50,000원","추가출자","100,000원"],"v":["80,000원","90,000원","100,000원","110,000원"],"answer":4,"summary":"자본 증가에서 추가출자를 먼저 빼고 총비용을 더한다.","work":"기초자본은 37만 − 9만 = 28만 원, 기말자본은 50만 − 6만 = 44만 원이다. 늘어난 16만 원 중 출자 10만 원을 빼면 순이익 6만 원이다. 총수익은 6만 + 5만 = 11만 원이다.","trap":"추가출자는 주주와의 자본거래다. 수익에 포함하지 않는다."},{"id":"E38","month":"y2024-07","source":"2024년 5회(7월) 38번","title":"다음 ㈜삼일의 재무정보를 이용하여 재고자산 기말잔액을 계산하면 얼마인가(재고자산회전율은 당기매출원가와 평균재고자산금액을 이용하여 산출한다)?","g":["당기매출원가 12,000,000원","재고자산 기초잔액 800,000원","당기재고자산회전율 12회"],"v":["400,000원","600,000원","800,000원","1,200,000원"],"answer":4,"summary":"회전율에서 구한 평균재고를 기말재고로 바꾼다.","work":"평균재고는 매출원가 1,200만 원 ÷ 12회 = 100만 원이다. 기초와 기말의 합계는 200만 원이므로 기말재고는 200만 − 80만 = 120만 원이다.","trap":"평균재고 = (기초 + 기말) ÷ 2이므로 역산할 때는 먼저 2를 곱한다."},{"id":"F24","month":"y2024-09","source":"2024년 6회(9월) 24번","title":"12월 말 결산법인인 ㈜삼일은 20X1년 5월 1일에 건물을 임대하고 2년 분에 대한 임대료 4,800,000원을 미리 수령하였다. ㈜삼일이 20X1년 ~ 20X3년에 수익으로 인식할 금액은 각각 얼마인가?","g":[],"v":["20X1년 / 0원 / 20X2년 / 2,400,000원 / 20X3년 / 2,400,000원","20X1년 / 800,000원 / 20X2년 / 2,400,000원 / 20X3년 / 1,600,000원","20X1년 / 1,600,000원 / 20X2년 / 2,400,000원 / 20X3년 / 800,000원","20X1년 / 4,800,000원 / 20X2년 / 0원 / 20X3년 / 0원"],"answer":3,"summary":"임대료를 받은 날부터 연도별로 개월 수를 나눈다.","work":"월 임대료는 480만 원 ÷ 24개월 = 20만 원이다. 첫해 5~12월 8개월은 160만 원, 둘째 해 12개월은 240만 원, 마지막 해 1~4월 4개월은 80만 원이다.","trap":"8 + 12 + 4 = 24개월이다. 첫해 말까지 아직 벌지 않은 320만 원은 선수수익으로 남긴다."},{"id":"F27","month":"y2024-09","source":"2024년 6회(9월) 27번","title":"다음의 자료를 이용하여 손익계산서에 표시될 매출원가를 계산하면 얼마인가?","g":["· 기초상품재고액","30,000원","· 당기총매입가액","250,000원","· 매입운임","20,000원","· 매입환출","10,000원","· 매입할인","30,000원","· 기말상품재고액","60,000원"],"v":["130,000원","140,000원","170,000원","200,000원"],"answer":4,"summary":"순매입액을 구하고 기초재고를 더한 뒤 기말재고를 뺀다.","work":"순매입액은 25만 + 매입운임 2만 − 매입환출 1만 − 매입할인 3만 = 23만 원이다. 매출원가는 기초 3만 + 23만 − 기말 6만 = 20만 원이다.","trap":"매입운임은 상품을 들여올 때의 원가에 포함한다. 매입환출과 매입할인은 매입액을 줄인다."}];
+const $=s=>document.getElementById(s), rounds=[...new Set(pool.map(q=>q.month))].sort(), pref='sam-newtypes-pref-20261219';
+let sessions={};try{sessions=JSON.parse(raw('personal-sam-v1'))?.sessions||{}}catch{}
+const touched=k=>{const s=sessions[k];return s?.finished||[s?.answers,s?.draft].some(o=>Object.values(o||{}).some(v=>v>=1&&v<=4))};
+const defaults=rounds.map(k=>touched(k)?'0':'1').join('');
+const saved=raw(pref);
+const mask=/^[01]{11}$/.test(saved||'')?saved:defaults;
+const items=pool.filter(q=>mask[rounds.indexOf(q.month)]==='1');
+const N=items.length, recent=items.filter(x=>x.month.length===2).length;
+const key='sam-newtypes-20261219-v1-'+mask;
+const score=n=>N?Math.round(n*100/N):0;
+function selection(){
+
+ const groups=[['2026년',rounds.slice(0,5)],['2024년',rounds.slice(5)]];
+ $('choose').innerHTML='<summary>회차 선택 · '+(mask.split('1').length-1)+'개 회차 / '+N+'문제</summary><p>체크한 회차만 출제합니다. 답안 기록이 있는 회차는 처음에 제외됩니다. 회차 조합별로 답안이 따로 저장됩니다.</p>'+groups.map(([year,list])=>'<b>'+year+'</b><div class="years">'+list.map((k,i)=>'<label><input type="checkbox" data-round="'+k+'" '+(mask[rounds.indexOf(k)]==='1'?'checked':'')+'>'+(year==='2026년'?[1,3,4,5,6][i]:i+1)+'회'+(touched(k)?' · 풀이 기록':'')+'</label>').join('')+'</div>').join('')+'<button id="auto">미풀이만 선택</button> <button id="apply" class="primary">적용하기</button><p id="notice"></p>';
+ if(!N){$('choose').open=true;$('notice').textContent='모든 대상 회차에 풀이 기록이 있습니다. 다시 볼 회차를 골라 주세요.'}
+}
+function selectPaper(){
+ const list=Array.from(document.querySelectorAll('[data-round]'));
+ const next=list.map(q=>q.checked?'1':'0').join('');
+ if(!next.includes('1')){$('notice').textContent='한 회차 이상 선택해 주세요.';return}
+ if(next===mask){$('choose').open=false;return}
+ try{localStorage.setItem(pref,next);location.reload()}catch{$('notice').textContent='기기에 저장 공간이 부족해 변경할 수 없습니다.'}
+}
+const enc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const empty=(epoch=0)=>({a:Array(N).fill(0),f:Array(N).fill(false),done:false,epoch});
+function raw(k){try{return localStorage.getItem(k)}catch{return null}}
+function load(){try{const o=JSON.parse(raw(key));if(o?.a?.length===N&&o.f?.length===N&&o.a.every(n=>Number.isInteger(n)&&n>=0&&n<=4)&&(!o.done||o.a.every(Boolean)))return o}catch{}return empty()}
+let db=load(),filter='all',font=Number(raw(key+'-font'))||18;
+const total=()=>db.a.filter(Boolean).length, right=()=>items.filter((x,i)=>db.a[i]===x.answer).length;
+const missed=()=>items.findIndex((x,i)=>db.a[i]!==x.answer),pending=()=>db.a.findIndex(a=>!a);
+let available=true;
+function local(){try{localStorage.setItem(key,JSON.stringify(db));available=true}catch{available=false}}
+function status(s){$('state').textContent=available?s:'저장 공간을 사용할 수 없습니다. 이 화면을 닫지 마세요.'}
+function size(i=0){font=Math.min(24,Math.max(16,font+i));document.documentElement.style.setProperty('--size',font+'px');try{if(i)localStorage.setItem(key+'-font',String(font))}catch{}}
+function table(m,cls=''){return '<table class="'+cls+'">'+m.map((row,i)=>'<tr>'+row.map((c,j)=>cls?'<' + (i===0?'th':'td')+'>'+enc(c)+'</'+(i===0?'th':'td')+'>':(j?'<td class="right">'+enc(c)+'</td>':'<th>'+enc(c)+'</th>')).join('')+'</tr>').join('')+'</table>'}
+function given(q){
+ if(['S22','T20','D24','F27'].includes(q.id))return table(q.g.filter((_,i)=>i%2===0).map((v,i)=>[v,q.g[2*i+1]]));
+ if(!q.g.length)return '';
+ return '<div class="facts">'+q.g.map(v=>'<div>'+enc(v)+'</div>').join('')+'</div>'
+}
+function option(q,v){
+ const a=v.split(' / ');
+ if(a.length>1&&a.length%2===0){
+ const pairs=[];for(let i=0;i<a.length;i+=2)pairs.push(a[i]+'  '+a[i+1]);return enc(pairs.join('\n'))}
+ return enc(v)
+}
+function article(q,i){
+ const ok=db.a[i]===q.answer;
+ const head='<div class="line"><div class="num">'+(i+1)+'번 <span class="source">'+q.source+'</span></div><button class="flag" data-mark="'+i+'" aria-pressed="'+db.f[i]+'">'+(db.f[i]?'★ 표시함':'☆ 표시')+'</button></div>';
+ const options=q.v.map((v,j)=>{const picked=db.a[i]===j+1,cl=db.done?(j+1===q.answer?'correct':picked?'wrong':''):(picked?'pick':'');
+ return '<button class="choice '+cl+'" data-n="'+i+'" data-v="'+(j+1)+'" aria-pressed="'+picked+'" '+(db.done?'disabled':'')+'><span class="circle">'+(j+1)+'</span><span>'+option(q,v)+'</span></button>'}).join('');
+ const reason=db.done?'<div class="reason"><div class="result '+(ok?'':'miss')+'">'+(ok?'정답':'오답')+' &nbsp;·&nbsp; 내 답 '+db.a[i]+'번 &nbsp; / &nbsp; 정답 '+q.answer+'번</div><h3>'+enc(q.summary)+'</h3><p>'+enc(q.work)+'</p><p class="why"><b>헷갈리는 부분</b> &nbsp;'+enc(q.trap)+'</p></div>':'';
+ return '<article id="q'+i+'">'+head+'<h2>'+enc(q.title)+'</h2>'+given(q)+options+reason+'</article>'
+}
+function summary(){
+ const n=total(),r=right(),f=db.f.filter(Boolean).length;
+ $('summary').innerHTML='<div class="hero"><div class="eyebrow">회계관리 2급 &nbsp; / &nbsp; '+(db.done?'채점 결과':'기출 선별 · 4지선다')+'</div>'+(db.done?'<h1>'+score(r)+'점 &nbsp; <strong>'+r+' / '+N+'</strong></h1><p>정답 '+r+'개 · 오답 '+(N-r)+'개 · 표시 '+f+'개</p><button data-reset>한 번 더 풀기</button>':'<h1>미풀이 기출 '+N+'문제</h1><p>2026년 '+recent+'문제 · 2024년 '+(N-recent)+'문제<br>모두 푼 뒤 한 번에 채점하고 해설을 확인하세요.</p>'+(n?'<button data-next>'+(n===N?'답안 확인하기':'미응답 '+(pending()+1)+'번부터 이어 풀기')+'</button>':''))+'</div>';
+ $('filters').innerHTML=db.done?[['all','전체 '+N],['wrong','오답 '+(N-r)],['mark','표시 '+f]].map(([id,v])=>'<button class="'+(filter===id?'on':'')+'" data-filter="'+id+'">'+v+'</button>').join(''):'';
+ $('meter').style.width=score(n)+'%';$('count').textContent=db.done?score(r)+'점':n+' / '+N;
+ $('jump').textContent=db.done?'결과 보기':'미응답 이동';
+ $('submit').textContent=db.done?(r===N?'전체 해설':filter==='wrong'?'전체 보기':'오답만 보기'):n===N?'채점하기':'채점하기 · '+(N-n)+'개 남음';
+ $('end').textContent=db.done?'채점 결과로 이동':n===N?N+'문제 채점하기':'남은 '+(N-n)+'문제부터 풀기';
+}
+function render(){
+ summary();let list=items.map((x,i)=>filter==='all'||(filter==='wrong'?x.answer!==db.a[i]:db.f[i])?article(x,i):'').join('');
+ $('paper').innerHTML=list||'<p class="alert">'+(filter==='wrong'?'모두 맞혔습니다.':'표시한 문제가 없습니다.')+'</p>';
+}
+function go(i){if(i<0)return sheet();if(!$('q'+i)){filter='all';render()}$('q'+i).scrollIntoView({block:'start'})}
+function modal(title,content){$('popup').innerHTML='<div class="line"><h2>'+title+'</h2><button data-close>닫기</button></div>'+content;if(!$('popup').open)$('popup').showModal()}
+function sheet(){
+ const grid=items.map((x,i)=>'<button aria-label="'+(i+1)+'번 '+(db.a[i]?'선택 '+db.a[i]:'미응답')+'" class="'+(db.done?(x.answer===db.a[i]?'correct':'wrong'):db.a[i]?'pick':'')+(db.f[i]?' marked':'')+'" data-goto="'+i+'">'+(i+1)+(db.done?(db.a[i]===x.answer?' ○':' ×'):'')+'</button>').join('');
+ modal('답안지 · '+total()+'/'+N,'<p>'+(db.done?'○ 정답 · × 오답':'파란색은 응답, 흰색은 미응답')+' · 노란 밑줄은 표시한 문제입니다.</p><div class="map">'+grid+'</div>'+(db.done?'':'<button class="end primary" style="margin-top:16px" data-check>'+(pending()<0?N+'문제 채점하기':'첫 미응답으로 이동')+'</button>'))}
+function check(){if(db.done)return window.scrollTo(0,0);if(pending()>=0)return go(pending());modal('채점할까요?','<p>'+N+'문제에 모두 답했습니다. 제출하면 점수와 문항별 해설을 확인할 수 있습니다.</p><button class="end primary" data-finish>제출하고 채점하기</button>')}
+// 본인 연결 브라우저에서만 기존 암호화 방식과 독립된 저장 주소를 사용한다.
+function makeSync(){
+ const link=raw('sam-share-v1');if(!/^[a-f0-9]{32}$/.test(link||'')||!window.crypto?.subtle)return null;
+  const encoder=new TextEncoder();
+ const base64=b=>btoa(String.fromCharCode(...b)).replaceAll('+','-').replaceAll('/','_').replace(/=/g,'');
+ const decode=b=>Uint8Array.from(atob(b.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0));
+ const digest=async text=>new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(text)));
+ const secret=digest('content '+link).then(x=>crypto.subtle.importKey('raw',x,'AES-GCM',false,['encrypt','decrypt']));
+ const service='https://api.keyval.org/';
+ const encode=async(k,bytes)=>{
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:encoder.encode(k)},await secret,bytes);
+  const text=base64(new Uint8Array([...iv,...new Uint8Array(cipher)]));
+  if(text.length>99)throw Error('length');
+  return text;
+ };
+ const request=async(k,bytes)=>{
+  const name='p'+base64((await digest('address '+link+' '+k)).slice(0,19));
+  const val=bytes?await encode(k,bytes):'';
+  const url=service;
+  const reader=new AbortController();
+  const timeout=setTimeout(()=>reader.abort(),14000);
+  try{
+   const r=await fetch(url+(bytes?'set/':'get/')+name+(bytes?'/'+val:'')+'?r='+Date.now(),{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:reader.signal});
+   if(!r.ok)throw Error('network status '+r.status);
+   const reply=await r.json();
+   if(!bytes&&reply.status==='-KEY-DOESNT-EXISTS-')return null;
+   if(reply.status!=='SUCCESS'||reply.key!==name||typeof reply.val!=='string')throw Error('service '+reply.status);
+   if(bytes){if(reply.val!==val)throw Error('unconfirmed');return}
+   const buf=decode(reply.val);
+   const data=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12),additionalData:encoder.encode(k)},await secret,buf.slice(12)));
+   if(data.length!==(k==='summary'?43:46))throw Error('incomplete');
+   return data
+  }finally{clearTimeout(timeout)}
+ };
+
+ const slot='newtypes-20261219-v1-'+mask;
+ const dirtyKey=key+'-edit',saveMask=()=>{try{localStorage.setItem(dirtyKey,JSON.stringify(dirty))}catch{}};
+ let dirty={};try{dirty=JSON.parse(raw(dirtyKey))||{}}catch{}
+ let busy=false,again=false,timer,rev=0,first=true;
+ const pack=()=>{const row=new Uint8Array(46);row[0]=db.epoch>>8;row[1]=db.epoch&255;row[2]=db.done?1:0;
+ db.a.forEach((v,i)=>{row[i+3]=v+(db.f[i]?8:0)});return row};
+ function unpack(row){
+  const r=empty(row[0]*256+row[1]);r.done=row[2]===1;
+  for(let i=0;i<N;i++){r.a[i]=row[3+i]&7;r.f[i]=!!(row[3+i]&8);if(r.a[i]>4||(r.done&&!r.a[i]))throw Error('invalid answer')}
+  return r
+ }
+ function merge(theirs){
+  if(!theirs)return;
+  const r=unpack(theirs);
+  if(r.epoch<db.epoch)return;
+  if(r.epoch>db.epoch){if(dirty.reset)return;db=r;dirty={};return}
+  if(!db.done||r.done){
+   for(let i=0;i<N;i++){
+    if(r.done||(!dirty['a'+i]&&r.a[i]))db.a[i]=r.a[i];
+    if(!dirty['f'+i])db.f[i]=r.f[i];
+   }
+   db.done=r.done
+  }
+ }
+ const schedule=(delay=680)=>{clearTimeout(timer);timer=setTimeout(sync,delay)};
+ async function sync(){
+  if(busy){again=true;return}
+  busy=true;
+  try{
+   const theirs=await request(slot);
+   const before=JSON.stringify(db);merge(theirs);
+   if(before!==JSON.stringify(db)){local();render();if($('popup').open)$('popup').close()}
+   const ours=pack(),token=rev;
+   if((theirs&&theirs.some((v,i)=>v!==ours[i]))||(!theirs&&(total()||db.f.some(Boolean)||db.epoch))) await request(slot,ours);
+   if(rev===token){dirty={};saveMask();status('이 기기에 저장됨 · 동기화 완료')}
+   else again=true
+  }catch{status('이 기기에 저장됨 · 동기화 재시도 예정')}
+  finally{busy=false;first=false;if(again){again=false;schedule(140)}}
+ }
+ function edit(field){if(field==='reset')dirty={};dirty[field]=true;saveMask();rev++;status('이 기기에 저장됨 · 동기화 중');schedule()}
+ window.addEventListener('online',()=>schedule(100));document.addEventListener('visibilitychange',()=>{if(!document.hidden||Object.keys(dirty).length)sync()});
+ window.addEventListener('pagehide',()=>{if(Object.keys(dirty).length)sync()});
+ setInterval(()=>{if(!document.hidden&&!busy&&!first)sync()},35000);
+ status('이 기기에 저장됨 · 연결 확인 중');schedule(0);return {edit}
+}
+const sync=N?makeSync():null;
+function save(field){try{localStorage.setItem(pref,mask)}catch{}local();if(sync)sync.edit(field);else status('이 브라우저에 자동 저장 · 기존 회차와 별도 관리')}
+function topView(){window.scrollTo(0,0)}
+function setFilter(f){filter=f;render();topView()}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('button');if(!btn)return;
+ const d=btn.dataset;
+ if(btn.id==='apply')return selectPaper();
+ if(btn.id==='auto'){document.querySelectorAll('[data-round]').forEach(el=>el.checked=!touched(el.dataset.round));return}
+ if(btn.id==='minus'||btn.id==='plus'){size(btn.id==='minus'?-2:2);return}
+ if(btn.id==='sheet')return sheet();
+ if(btn.id==='jump')return db.done?topView():go(pending());
+ if(btn.id==='submit')return db.done?setFilter(filter==='wrong'||right()===N?'all':'wrong'):check();
+ if(btn.id==='end')return check();
+ if('next'in d)return go(pending());
+ if('filter'in d)return setFilter(d.filter);
+ if('reset'in d&&db.done)return modal(N+'문제를 다시 풀까요?','<p>이 문제 세트의 답안과 표시만 초기화됩니다. 기존 기출 회차의 점수와 오답노트는 그대로 남습니다.</p><button data-again class="end primary">선택한 세트만 다시 풀기</button>');
+ if('goto'in d||'close'in d||'again'in d||'finish'in d||'check'in d)$('popup').close();
+ if('goto'in d)return go(Number(d.goto));
+ if('check'in d)return check();
+ if('again'in d&&db.done){db=empty(db.epoch+1);save('reset');setFilter('all');return}
+ if('finish'in d&&total()===N&&!db.done){db.done=true;save('done');setFilter('all');return}
+ if('mark'in d){
+  const i=Number(d.mark);db.f[i]=!db.f[i];save('f'+i);
+  if(filter==='mark'){render();return}
+  btn.textContent=db.f[i]?'★ 표시함':'☆ 표시';btn.setAttribute('aria-pressed',String(db.f[i]));summary()
+ }
+ if('n'in d&&!db.done){
+  const i=Number(d.n);if(db.a[i]===Number(d.v))return;
+  const last=btn.getBoundingClientRect().top;
+  db.a[i]=Number(d.v);save('a'+i);summary();
+  $('q'+i).querySelectorAll('.choice').forEach((el,n)=>{el.setAttribute('aria-pressed',String(n+1===db.a[i]));el.classList.toggle('pick',n+1===db.a[i])});
+  const shift=btn.getBoundingClientRect().top-last;if(Math.abs(shift)>5)window.scrollBy(0,shift)
+ }
+});
+function reloadIfChanged(){const updated=load();if(JSON.stringify(updated)!==JSON.stringify(db)){db=updated;filter='all';render()}}
+window.addEventListener('storage',e=>{if(e.key===key)reloadIfChanged()});window.addEventListener('pageshow',e=>{if(e.persisted)reloadIfChanged()});
+selection();size();if(N)render();else for(const el of document.querySelectorAll('.bottom,#sheet,#end,#state'))el.hidden=true;if(!sync)status('이 브라우저에 자동 저장 · 기존 회차와 별도 관리');
+</script></body></html>
